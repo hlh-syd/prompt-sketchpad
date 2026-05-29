@@ -1,0 +1,45 @@
+.miniaturize-view {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: transparent !important;
+  -webkit-app-region: no-drag;
+  pointer-events: none;
+}
+
+.miniaturize-orb-container {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: grab;
+  transform: none;
+  transition: none;
+}
+
+.miniaturize-orb-container:hover,
+.miniaturize-orb-container:active,
+.miniaturize-orb-container:focus {
+  transform: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.miniaturize-orb-container:active {
+  cursor: grabbing;
+}
+
+.miniaturize-orb-snapping,
+.miniaturize-orb-dragging {
+  transition: none;
+  transform: none;
+}

@@ -1,0 +1,17 @@
+.liquid-orb {
+  display: block;
+  width: 80px;
+  height: 80px;
+  cursor: grab;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+
+.liquid-orb:active {
+  cursor: grabbing;
+  transform: none;
+}

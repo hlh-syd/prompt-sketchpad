@@ -1,0 +1,214 @@
+.text-editor {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.text-editor-textarea {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5) var(--space-6);
+  border: none;
+  outline: none;
+  resize: none;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: var(--editor-weight);
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  tab-size: 2;
+  position: relative;
+  z-index: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-editor-textarea-mono {
+  font-family: var(--font-mono);
+  font-weight: var(--editor-weight-mono);
+  letter-spacing: 0;
+}
+
+.text-editor-textarea::placeholder {
+  color: var(--text-placeholder);
+}
+
+.text-editor-textarea::selection {
+  background-color: var(--editor-selection-color, var(--accent));
+  color: var(--text-on-accent);
+}
+
+.text-editor-preview {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5) var(--space-6);
+  overflow-y: auto;
+  color: var(--text-primary);
+  font-weight: var(--editor-weight);
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-editor-preview h1,
+.text-editor-preview h2,
+.text-editor-preview h3,
+.text-editor-preview h4,
+.text-editor-preview h5,
+.text-editor-preview h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.text-editor-preview h1 {
+  font-size: 2em;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.3em;
+}
+
+.text-editor-preview h2 {
+  font-size: 1.5em;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 0.2em;
+}
+
+.text-editor-preview h3 {
+  font-size: 1.25em;
+}
+
+.text-editor-preview h4 {
+  font-size: 1.1em;
+}
+
+.text-editor-preview p {
+  margin-bottom: 0.8em;
+}
+
+.text-editor-preview ul,
+.text-editor-preview ol {
+  margin-bottom: 0.8em;
+  padding-left: 2em;
+}
+
+.text-editor-preview li {
+  margin-bottom: 0.3em;
+}
+
+.text-editor-preview blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5em 1em;
+  margin: 0.8em 0;
+  background-color: var(--bg-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.text-editor-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background-color: var(--bg-secondary);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+}
+
+.text-editor-preview pre {
+  background-color: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1em;
+  margin: 0.8em 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow-crayon);
+}
+
+.text-editor-preview pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: 0.85em;
+}
+
+.text-editor-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-crayon);
+}
+
+.text-editor-preview th,
+.text-editor-preview td {
+  padding: 0.5em 0.8em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.text-editor-preview th {
+  background-color: var(--bg-secondary);
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.text-editor-preview a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 2px;
+}
+
+.text-editor-preview a:hover {
+  color: var(--accent-hover);
+}
+
+.text-editor-preview hr {
+  border: none;
+  border-top: 2px dashed var(--border);
+  margin: 1.5em 0;
+}
+
+.text-editor-preview img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-crayon);
+}
+
+.text-editor-context-menu {
+  position: absolute;
+  z-index: 100;
+  background-color: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.text-editor-context-menu-item {
+  display: block;
+  width: 100%;
+  padding: 6px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.text-editor-context-menu-item:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}

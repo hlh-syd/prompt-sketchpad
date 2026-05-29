@@ -1,0 +1,557 @@
+.prompt-library {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.prompt-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1.5px solid var(--border);
+  position: relative;
+}
+
+.prompt-library-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--border);
+  opacity: 0.2;
+  transform: rotate(-0.03deg);
+  pointer-events: none;
+}
+
+.prompt-library-title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.prompt-library-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--motion-base) var(--ease-standard);
+}
+
+.prompt-library-add-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-secondary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.prompt-library-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-1) 0;
+}
+
+.prompt-library-group {
+  border-bottom: 1px solid transparent;
+}
+
+.prompt-library-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: background-color var(--motion-base) var(--ease-standard);
+  position: relative;
+}
+
+.prompt-library-group-header:hover {
+  background-color: var(--bg);
+}
+
+.prompt-library-group-header:hover .prompt-library-group-trash {
+  opacity: 1;
+}
+
+.prompt-library-group-arrow {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform var(--motion-base) var(--ease-standard);
+}
+
+.prompt-library-group-folder {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.prompt-library-group-name {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt-library-group-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.prompt-library-group-trash {
+  flex-shrink: 0;
+  opacity: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--motion-base) var(--ease-standard);
+  padding: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.prompt-library-group-trash:hover {
+  color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.prompt-library-files {
+  padding-left: 12px;
+}
+
+.prompt-library-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-4);
+  cursor: pointer;
+  transition: background-color var(--motion-base) var(--ease-standard);
+}
+
+.prompt-library-file:hover {
+  background-color: var(--bg);
+}
+
+.prompt-library-file-icon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.prompt-library-file-name {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt-library-new-group {
+  padding: var(--space-2) var(--space-4);
+}
+
+.prompt-library-new-group input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.prompt-library-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-backdrop);
+}
+
+.prompt-library-confirm-box {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--shadow-lg);
+  max-width: 280px;
+  text-align: center;
+}
+
+.prompt-library-confirm-text {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.prompt-library-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.prompt-file-viewer {
+  position: fixed;
+  z-index: 1000;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.prompt-file-viewer::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  opacity: 0.2;
+  transform: rotate(0.1deg);
+  pointer-events: none;
+}
+
+.prompt-file-viewer-pinned {
+  z-index: 1001;
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent);
+}
+
+.prompt-file-viewer-topbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--bg-secondary);
+  border-bottom: 1.5px solid var(--border);
+  cursor: grab;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+.prompt-file-viewer-topbar:active {
+  cursor: grabbing;
+}
+
+.prompt-file-viewer-format-toggle {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.prompt-file-viewer-format-btn {
+  padding: 2px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--motion-base) var(--ease-standard);
+}
+
+.prompt-file-viewer-format-btn-active {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.prompt-file-viewer-format-btn:hover:not(.prompt-file-viewer-format-btn-active) {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.prompt-file-viewer-md-toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+}
+
+.prompt-file-viewer-md-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: all var(--motion-base) var(--ease-standard);
+}
+
+.prompt-file-viewer-md-btn:hover {
+  background-color: var(--bg);
+}
+
+.prompt-file-viewer-md-btn-active {
+  color: var(--accent);
+}
+
+.prompt-file-viewer-md-btn-inactive {
+  color: var(--text-muted);
+}
+
+.prompt-file-viewer-spacer {
+  flex: 1;
+}
+
+.prompt-file-viewer-pin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: all var(--motion-base) var(--ease-standard);
+}
+
+.prompt-file-viewer-pin-btn:hover {
+  background-color: var(--bg);
+}
+
+.prompt-file-viewer-pin-btn-active {
+  color: var(--accent);
+}
+
+.prompt-file-viewer-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: all var(--motion-base) var(--ease-standard);
+}
+
+.prompt-file-viewer-close-btn:hover {
+  background-color: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.prompt-file-viewer-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-1);
+}
+
+.prompt-file-viewer-textarea {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: none;
+  outline: none;
+  resize: none;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.prompt-file-viewer-textarea::placeholder {
+  color: var(--text-placeholder);
+}
+
+.prompt-file-viewer-textarea::selection {
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.prompt-file-viewer-preview {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.prompt-file-viewer-preview h1,
+.prompt-file-viewer-preview h2,
+.prompt-file-viewer-preview h3,
+.prompt-file-viewer-preview h4,
+.prompt-file-viewer-preview h5,
+.prompt-file-viewer-preview h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.prompt-file-viewer-preview h1 { font-size: var(--text-2xl); }
+.prompt-file-viewer-preview h2 { font-size: var(--text-xl); }
+.prompt-file-viewer-preview h3 { font-size: var(--text-lg); }
+
+.prompt-file-viewer-preview p {
+  margin-bottom: 8px;
+}
+
+.prompt-file-viewer-preview ul,
+.prompt-file-viewer-preview ol {
+  padding-left: 24px;
+  margin-bottom: 8px;
+}
+
+.prompt-file-viewer-preview code {
+  font-family: var(--font-mono);
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-size: 0.9em;
+}
+
+.prompt-file-viewer-preview pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  overflow-x: auto;
+  margin-bottom: 8px;
+}
+
+.prompt-file-viewer-preview pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prompt-file-viewer-preview blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin-left: 0;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.prompt-file-viewer-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.prompt-file-viewer-preview th,
+.prompt-file-viewer-preview td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.prompt-file-viewer-preview th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+}
+
+.prompt-file-viewer-preview a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.prompt-file-viewer-preview img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.prompt-file-viewer-preview hr {
+  border: none;
+  border-top: 1.5px solid var(--border);
+  margin: 16px 0;
+}
+
+.prompt-file-viewer-stats {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 12px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.prompt-file-viewer-resize {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 10;
+}
+
+.prompt-file-viewer-resize::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  opacity: 0.35;
+}
+
+.prompt-file-viewer-context-menu {
+  position: fixed;
+  z-index: 1002;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-crayon);
+  padding: 4px;
+  min-width: 120px;
+}
+
+.prompt-file-viewer-context-menu-item {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.prompt-file-viewer-context-menu-item:hover {
+  background-color: var(--bg-secondary);
+}

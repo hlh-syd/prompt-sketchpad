@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDF6E3"/>
+      <stop offset="100%" style="stop-color:#F5ECD7"/>
+    </linearGradient>
+    <linearGradient id="pencilBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A843"/>
+      <stop offset="100%" style="stop-color:#C49A35"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bgGrad)" filter="url(#crayon)"/>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="none" stroke="#D4C5A9" stroke-width="3" stroke-dasharray="8,4" filter="url(#crayon)"/>
+  <g transform="translate(128,128) rotate(-30) translate(-128,-128)" filter="url(#crayon)">
+    <rect x="88" y="40" width="80" height="140" rx="6" fill="url(#pencilBody)" stroke="#B8892A" stroke-width="2"/>
+    <rect x="88" y="40" width="80" height="30" rx="6" fill="#C45B3E" stroke="#A84A30" stroke-width="2"/>
+    <rect x="88" y="40" width="80" height="8" rx="3" fill="#E87060"/>
+    <polygon points="88,180 128,220 168,180" fill="#F5ECD7" stroke="#D4C5A9" stroke-width="2"/>
+    <polygon points="118,200 128,220 138,200" fill="#4A4A4A"/>
+    <rect x="98" y="80" width="60" height="4" rx="2" fill="#B8892A" opacity="0.5"/>
+    <rect x="98" y="95" width="60" height="4" rx="2" fill="#B8892A" opacity="0.5"/>
+    <rect x="98" y="110" width="40" height="4" rx="2" fill="#B8892A" opacity="0.5"/>
+  </g>
+  <g filter="url(#crayon)">
+    <circle cx="175" cy="75" r="28" fill="#4A6741" stroke="#3A5731" stroke-width="2"/>
+    <text x="175" y="83" text-anchor="middle" font-family="Caveat, cursive" font-size="32" font-weight="700" fill="#FDF6E3">P</text>
+  </g>
+  <g filter="url(#crayon)">
+    <circle cx="60" cy="195" r="20" fill="#C45B3E" stroke="#A84A30" stroke-width="2"/>
+    <text x="60" y="202" text-anchor="middle" font-family="Caveat, cursive" font-size="24" font-weight="700" fill="#FDF6E3">T</text>
+  </g>
+</svg>
